@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>TrafficRisk AI Dashboard</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Cache-busting -->
+    <link rel="stylesheet" href="style.css?v=10">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                TR
+            </div>
+
+            <div>
+                <h2>TrafficRisk</h2>
+                <span>AI ANALYTICS</span>
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN MENU
+        </div>
+
+
+        <nav>
+
+            <button
+                class="nav-item active"
+                data-page="overview"
+            >
+                <span>▦</span>
+                Overview
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="severity"
+            >
+                <span>◉</span>
+                Accident Severity
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="causes"
+            >
+                <span>⌁</span>
+                Contributing Causes
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="roads"
+            >
+                <span>▤</span>
+                Road Analysis
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="prediction"
+            >
+                <span>✦</span>
+                AI Risk Prediction
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="insights"
+            >
+                <span>◌</span>
+                Insights
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="connection">
+
+                <span class="online-dot"></span>
+
+                <div>
+                    <strong>System Online</strong>
+                    <small>API Connected</small>
+                </div>
+
+            </div>
+
+
+            <p class="version">
+                TrafficRisk AI · v1.0
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div>
+
+                <div class="eyebrow">
+                    TRAFFIC SAFETY INTELLIGENCE
+                </div>
+
+                <h1>
+                    AI Traffic Risk Analytics
+                </h1>
+
+                <p>
+                    State-level accident risk classification and analytics
+                </p>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <div class="live">
+
+                    <span></span>
+
+                    Live Data
+
+                </div>
+
+
+                <div class="state-selector">
+
+                    <label>
+                        SELECT STATE / UT
+                    </label>
+
+                    <select id="stateSelect">
+
+                        <option value="">
+                            Loading states...
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= OVERVIEW ================= -->
+
+        <section
+            id="overview"
+            class="page active"
+        >
+
+            <div class="page-title">
+
+                <div>
+
+                    <span>
+                        OVERVIEW
+                    </span>
+
+                    <h2>
+                        Traffic Risk Overview
+                    </h2>
+
+                    <p>
+                        Accident statistics and risk indicators
+                        for the selected state.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- KPI -->
+
+            <div class="kpi-grid">
+
+
+                <div class="kpi">
+
+                    <div class="kpi-top">
+
+                        <span>
+                            TOTAL ACCIDENTS
+                        </span>
+
+                        <b class="icon blue">
+                            ▦
+                        </b>
+
+                    </div>
+
+                    <h3 id="totalCases">
+                        --
+                    </h3>
+
+                    <p>
+                        Reported road accidents
+                    </p>
+
+                </div>
+
+
+                <div class="kpi">
+
+                    <div class="kpi-top">
+
+                        <span>
+                            TOTAL INJURED
+                        </span>
+
+                        <b class="icon orange">
+                            +
+                        </b>
+
+                    </div>
+
+                    <h3 id="totalInjured">
+                        --
+                    </h3>
+
+                    <p>
+                        Reported injured persons
+                    </p>
+
+                </div>
+
+
+                <div class="kpi">
+
+                    <div class="kpi-top">
+
+                        <span>
+                            TOTAL DEATHS
+                        </span>
+
+                        <b class="icon red">
+                            !
+                        </b>
+
+                    </div>
+
+                    <h3 id="totalDeaths">
+                        --
+                    </h3>
+
+                    <p>
+                        Reported fatalities
+                    </p>
+
+                </div>
+
+
+                <div class="kpi">
+
+                    <div class="kpi-top">
+
+                        <span>
+                            RISK SCORE
+                        </span>
+
+                        <b class="icon purple">
+                            ✦
+                        </b>
+
+                    </div>
+
+                    <h3 id="riskScore">
+                        --
+                    </h3>
+
+                    <p>
+                        Project-defined risk score
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOWER CARDS -->
+
+            <div class="two-column">
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <small>
+                                SELECTED REGION
+                            </small>
+
+                            <h3 id="selectedStateName">
+                                --
+                            </h3>
+
+                        </div>
+
+                        <b
+                            id="riskCategory"
+                            class="risk-badge"
+                        >
+                            --
+                        </b>
+
+                    </div>
+
+
+                    <div class="state-boxes">
+
+                        <div>
+
+                            <span>
+                                RISK CLASSIFICATION
+                            </span>
+
+                            <strong id="overviewRisk">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                PRIMARY CONTRIBUTING FACTOR
+                            </span>
+
+                            <strong id="majorCause">
+                                --
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <small>
+                                SAFETY METRICS
+                            </small>
+
+                            <h3>
+                                Risk Indicators
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="metrics">
+
+                        <div>
+                            <span>Fatality Rate</span>
+                            <strong id="fatalityRate">--</strong>
+                        </div>
+
+                        <div>
+                            <span>Injury Rate</span>
+                            <strong id="injuryRate">--</strong>
+                        </div>
+
+                        <div>
+                            <span>Death / Injury Ratio</span>
+                            <strong id="deathInjuryRatio">--</strong>
+                        </div>
+
+                        <div>
+                            <span>Highway Accident Rate</span>
+                            <strong id="highwayAccidentRate">--</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SEVERITY ================= -->
+
+        <section
+            id="severity"
+            class="page"
+        >
+
+            <div class="page-title">
+
+                <span>
+                    SEVERITY ANALYTICS
+                </span>
+
+                <h2>
+                    Accident Severity
+                </h2>
+
+                <p>
+                    Accident cases, injuries and fatalities.
+                </p>
+
+            </div>
+
+
+            <div class="chart-grid">
+
+
+                <div class="card chart-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <small>
+                                SEVERITY DISTRIBUTION
+                            </small>
+
+                            <h3>
+                                Accident Impact
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-container">
+
+                        <canvas
+                            id="severityChart"
+                        ></canvas>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <small>
+                                KEY METRICS
+                            </small>
+
+                            <h3>
+                                Severity Indicators
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="metrics">
+
+                        <div>
+                            <span>Fatality Rate</span>
+                            <strong id="fatalityRateSeverity">--</strong>
+                        </div>
+
+                        <div>
+                            <span>Injury Rate</span>
+                            <strong id="injuryRateSeverity">--</strong>
+                        </div>
+
+                        <div>
+                            <span>Total Deaths</span>
+                            <strong id="deathsSeverity">--</strong>
+                        </div>
+
+                        <div>
+                            <span>Total Injured</span>
+                            <strong id="injuredSeverity">--</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CAUSES ================= -->
+
+        <section
+            id="causes"
+            class="page"
+        >
+
+            <div class="page-title">
+
+                <span>
+                    CAUSE ANALYTICS
+                </span>
+
+                <h2>
+                    Contributing Causes
+                </h2>
+
+                <p>
+                    Major factors associated with road accidents.
+                </p>
+
+            </div>
+
+
+            <div class="chart-grid">
+
+
+                <div class="card chart-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <small>
+                                CAUSE COMPARISON
+                            </small>
+
+                            <h3>
+                                Contributing Factor Rates
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-container">
+
+                        <canvas
+                            id="causeChart"
+                        ></canvas>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <small>
+                                INDICATORS
+                            </small>
+
+                            <h3>
+                                Cause Rates
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="cause-list">
+
+
+                        <div class="cause">
+
+                            <div>
+                                <span>Overspeeding</span>
+                                <b id="overspeedingValue">0%</b>
+                            </div>
+
+                            <div class="bar">
+                                <i id="overspeedingBar"></i>
+                            </div>
+
+                        </div>
+
+
+                        <div class="cause">
+
+                            <div>
+                                <span>Dangerous Driving</span>
+                                <b id="dangerousDrivingValue">0%</b>
+                            </div>
+
+                            <div class="bar">
+                                <i id="dangerousDrivingBar"></i>
+                            </div>
+
+                        </div>
+
+
+                        <div class="cause">
+
+                            <div>
+                                <span>Drunk Driving</span>
+                                <b id="drunkDrivingValue">0%</b>
+                            </div>
+
+                            <div class="bar">
+                                <i id="drunkDrivingBar"></i>
+                            </div>
+
+                        </div>
+
+
+                        <div class="cause">
+
+                            <div>
+                                <span>Driver Fatigue</span>
+                                <b id="fatigueValue">0%</b>
+                            </div>
+
+                            <div class="bar">
+                                <i id="fatigueBar"></i>
+                            </div>
+
+                        </div>
+
+
+                        <div class="cause">
+
+                            <div>
+                                <span>Mechanical Defect</span>
+                                <b id="mechanicalDefectValue">0%</b>
+                            </div>
+
+                            <div class="bar">
+                                <i id="mechanicalDefectBar"></i>
+                            </div>
+
+                        </div>
+
+
+                        <div class="cause">
+
+                            <div>
+                                <span>Animal Crossing</span>
+                                <b id="animalCrossingValue">0%</b>
+                            </div>
+
+                            <div class="bar">
+                                <i id="animalCrossingBar"></i>
+                            </div>
+
+                        </div>
+
+
+                        <div class="cause">
+
+                            <div>
+                                <span>Road Infrastructure</span>
+                                <b id="roadInfrastructureValue">0%</b>
+                            </div>
+
+                            <div class="bar">
+                                <i id="roadInfrastructureBar"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ROADS ================= -->
+
+        <section
+            id="roads"
+            class="page"
+        >
+
+            <div class="page-title">
+
+                <span>
+                    ROAD ANALYTICS
+                </span>
+
+                <h2>
+                    Road Type Analysis
+                </h2>
+
+                <p>
+                    Accident distribution across road categories.
+                </p>
+
+            </div>
+
+
+            <div class="chart-grid">
+
+
+                <div class="card chart-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <small>
+                                ROAD DISTRIBUTION
+                            </small>
+
+                            <h3>
+                                Accident Cases by Road Type
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-container">
+
+                        <canvas
+                            id="roadChart"
+                        ></canvas>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <small>
+                                ROAD METRICS
+                            </small>
+
+                            <h3>
+                                Accident Cases
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="road-list">
+
+                        <div>
+                            <span>National Highways</span>
+                            <strong id="nationalHighwayCases">--</strong>
+                        </div>
+
+                        <div>
+                            <span>State Highways</span>
+                            <strong id="stateHighwayCases">--</strong>
+                        </div>
+
+                        <div>
+                            <span>Expressways</span>
+                            <strong id="expresswayCases">--</strong>
+                        </div>
+
+                        <div>
+                            <span>Other Roads</span>
+                            <strong id="otherRoadCases">--</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= AI ================= -->
+
+        <section
+            id="prediction"
+            class="page"
+        >
+
+            <div class="page-title">
+
+                <span>
+                    MACHINE LEARNING
+                </span>
+
+                <h2>
+                    AI Risk Prediction
+                </h2>
+
+                <p>
+                    Machine-learning based traffic risk classification.
+                </p>
+
+            </div>
+
+
+            <div class="ai-card">
+
+                <div class="ai-header">
+
+                    <div class="ai-icon">
+                        ✦
+                    </div>
+
+                    <div>
+
+                        <small>
+                            AI CLASSIFICATION ENGINE
+                        </small>
+
+                        <h2>
+                            Traffic Risk Assessment
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ai-grid">
+
+
+                    <div>
+
+                        <span>
+                            SELECTED STATE
+                        </span>
+
+                        <strong id="predictionState">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            RISK CATEGORY
+                        </span>
+
+                        <strong id="predictionRisk">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            RISK SCORE
+                        </span>
+
+                        <strong id="predictionScore">
+                            --
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ai-info">
+
+                    <small>
+                        MODEL INFORMATION
+                    </small>
+
+                    <p>
+                        The system classifies traffic risk
+                        using accident severity and
+                        contributing-factor indicators.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= INSIGHTS ================= -->
+
+        <section
+            id="insights"
+            class="page"
+        >
+
+            <div class="page-title">
+
+                <span>
+                    ANALYTICS
+                </span>
+
+                <h2>
+                    Traffic Risk Insights
+                </h2>
+
+                <p>
+                    Analytical summary for the selected state.
+                </p>
+
+            </div>
+
+
+            <div class="insight-grid">
+
+
+                <div class="insight-card">
+
+                    <span>
+                        SELECTED STATE
+                    </span>
+
+                    <strong id="insightState">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="insight-card">
+
+                    <span>
+                        MAJOR CONTRIBUTING FACTOR
+                    </span>
+
+                    <strong id="insightMajorCause">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="insight-card">
+
+                    <span>
+                        RISK CLASSIFICATION
+                    </span>
+
+                    <strong id="insightRiskCategory">
+                        --
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="card insight-main">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <small>
+                            SYSTEM ANALYSIS
+                        </small>
+
+                        <h3>
+                            Key Insight
+                        </h3>
+
+                    </div>
+
+                    <b class="insight-icon">
+                        ✦
+                    </b>
+
+                </div>
+
+
+                <p id="insightText">
+                    Select a state to view traffic risk insights.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            AI-Based Traffic Risk Prediction & Analytics System
+            <span>•</span>
+            State-Level Analysis
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="script.js?v=10"></script>
+
+</body>
+</html>
